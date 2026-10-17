@@ -4,15 +4,19 @@
    ========================================================================== */
 
 // --- 1 & 2. GLOBAL THEME & RTL MANAGEMENT SYSTEM ---
+const ICON_MOON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+const ICON_SUN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>';
+const ICON_RTL = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>';
+
 window.applyTheme = function(theme) {
   document.documentElement.setAttribute('data-theme', theme);
   try { localStorage.setItem('stockflow_theme', theme); } catch(e){}
   document.querySelectorAll('.js-theme-toggle').forEach(btn => {
     const textSpan = btn.querySelector('.theme-text');
     if (textSpan) {
-      textSpan.textContent = theme === 'dark' ? '☀️ Light' : '🌙 Dark';
+      textSpan.textContent = theme === 'dark' ? 'Light' : 'Dark';
     } else {
-      btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+      btn.innerHTML = theme === 'dark' ? ICON_SUN : ICON_MOON;
     }
   });
 };
@@ -29,9 +33,9 @@ window.applyRTL = function(direction) {
   document.querySelectorAll('.js-rtl-toggle').forEach(btn => {
     const textSpan = btn.querySelector('.rtl-text');
     if (textSpan) {
-      textSpan.textContent = direction === 'rtl' ? '⇄ LTR' : '⇄ RTL';
+      textSpan.textContent = direction === 'rtl' ? 'LTR' : 'RTL';
     } else {
-      btn.textContent = '⇄';
+      btn.innerHTML = ICON_RTL;
     }
   });
 };
@@ -612,7 +616,7 @@ document.addEventListener('DOMContentLoaded', () => {
               <span style="font-size:0.75rem; color:#98A2B3; text-transform:uppercase; font-weight:700;">Audit-Trail Stock Log</span>
               <div style="font-size:1.0625rem; font-weight:800; color:#FFF;">Immutable Audit Feed</div>
             </div>
-            <span style="background:rgba(25,181,165,0.15); border:1px solid rgba(25,181,165,0.3); color:#0EEDC8; padding:4px 8px; border-radius:6px; font-size:0.75rem; font-weight:700;">🔒 Verified Log</span>
+            <span style="background:rgba(25,181,165,0.15); border:1px solid rgba(25,181,165,0.3); color:#0EEDC8; padding:4px 8px; border-radius:6px; font-size:0.75rem; font-weight:700; display:inline-flex; align-items:center; gap:5px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Verified Log</span>
           </div>
 
           <div style="display:flex; flex-direction:column; gap:10px;">

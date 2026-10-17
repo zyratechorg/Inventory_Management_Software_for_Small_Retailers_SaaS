@@ -14,12 +14,15 @@
       function safeSet(key, val) {
         try { localStorage.setItem(key, val); } catch(e) {}
       }
+      var SVG_MOON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      var SVG_SUN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+      var SVG_RTL = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>';
       window.applyTheme = function(theme) {
         document.documentElement.setAttribute('data-theme', theme);
         safeSet('stockflow_theme', theme);
         var btns = document.querySelectorAll('.js-theme-toggle');
         for(var i=0; i<btns.length; i++) {
-          btns[i].innerHTML = theme === 'dark' ? '☀️' : '🌙';
+          btns[i].innerHTML = theme === 'dark' ? SVG_SUN : SVG_MOON;
         }
       };
       window.toggleTheme = function() {
@@ -31,7 +34,7 @@
         safeSet('stockflow_rtl', dir);
         var btns = document.querySelectorAll('.js-rtl-toggle');
         for(var i=0; i<btns.length; i++) {
-          btns[i].innerHTML = '⇄';
+          btns[i].innerHTML = SVG_RTL;
         }
       };
       window.toggleRTL = function() {
@@ -101,9 +104,9 @@
       </nav>
 
       <div class="nav-actions">
-        <button class="control-btn js-theme-toggle" id="desktopThemeBtn" title="Toggle Theme" onclick="toggleTheme()">🌙</button>
-        <button class="control-btn js-rtl-toggle" id="desktopRTLBtn" title="Toggle RTL" onclick="toggleRTL()">⇄</button>
-        <a href="dashboard.html" class="control-btn" title="Dashboard" style="font-size:1.1rem;">📊</a>
+        <button class="control-btn js-theme-toggle" id="desktopThemeBtn" title="Toggle Theme" onclick="toggleTheme()" aria-label="Toggle Theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button>
+        <button class="control-btn js-rtl-toggle" id="desktopRTLBtn" title="Toggle RTL" onclick="toggleRTL()" aria-label="Toggle RTL Direction"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg></button>
+        <a href="dashboard.html" class="control-btn" title="Dashboard" aria-label="Open Dashboard"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg></a>
         <a href="login.html" class="btn btn-primary">Login →</a>
       </div>
 
@@ -146,9 +149,9 @@
       <div>
         <div class="mobile-controls">
           <div class="mobile-controls-row">
-            <button class="control-btn js-theme-toggle" style="flex:1;" title="Toggle Theme" onclick="toggleTheme()">🌙</button>
-            <button class="control-btn js-rtl-toggle" style="flex:1;" title="Toggle RTL" onclick="toggleRTL()">⇄</button>
-            <a href="dashboard.html" class="control-btn" style="flex:1; text-align:center; font-size:1.1rem;" title="Dashboard">📊</a>
+            <button class="control-btn js-theme-toggle" style="flex:1;" title="Toggle Theme" onclick="toggleTheme()" aria-label="Toggle Theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button>
+            <button class="control-btn js-rtl-toggle" style="flex:1;" title="Toggle RTL" onclick="toggleRTL()" aria-label="Toggle RTL Direction"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg></button>
+            <a href="dashboard.html" class="control-btn" style="flex:1; text-align:center;" title="Dashboard" aria-label="Open Dashboard"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg></a>
           </div>
           <a href="login.html" class="btn btn-primary" style="width: 100%;">Login →</a>
         </div>
@@ -159,14 +162,11 @@
   <!-- ==========================================================================
        SECTION 01 — COMPACT INNER HERO WITH BG IMAGE
        ========================================================================== -->
-  <section class="section" style="
+  <section class="section inner-hero" style="
     background-image: url('assets/img/hero-bg.jpg');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    position: relative;
-    padding-block: 64px 48px;
-    overflow: hidden;
   ">
     <div style="
       position: absolute; inset: 0; z-index: 0;
@@ -208,7 +208,7 @@
 
           <div style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 32px;">
             <div class="hub-feature-item">
-              <div class="hub-icon-dot">⚡</div>
+              <div class="hub-icon-dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></div>
               <div>
                 <h4 style="font-size: 1rem; font-weight: 700; color: var(--text-primary);">Sub-Second Bidirectional Sync</h4>
                 <p style="font-size: 0.875rem; color: var(--text-secondary); margin-top: 2px;">Inventory decrements instantly across online carts and POS registers in under 200ms.</p>
@@ -216,7 +216,7 @@
             </div>
 
             <div class="hub-feature-item">
-              <div class="hub-icon-dot">🛡️</div>
+              <div class="hub-icon-dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
               <div>
                 <h4 style="font-size: 1rem; font-weight: 700; color: var(--text-primary);">Automated SKU Variant Mapping</h4>
                 <p style="font-size: 0.875rem; color: var(--text-secondary); margin-top: 2px;">Intelligent algorithm pairs barcodes, SKUs, and custom bundles across different platforms.</p>
@@ -224,7 +224,7 @@
             </div>
 
             <div class="hub-feature-item">
-              <div class="hub-icon-dot">📊</div>
+              <div class="hub-icon-dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg></div>
               <div>
                 <h4 style="font-size: 1rem; font-weight: 700; color: var(--text-primary);">Automated Accounting Ledgers</h4>
                 <p style="font-size: 0.875rem; color: var(--text-secondary); margin-top: 2px;">Direct COGS and purchase order receipt sync with QuickBooks, Xero, and Sage.</p>
@@ -385,8 +385,8 @@
             </div>
 
             <div class="terminal-footer">
-              <span>⚡ API Response Time: <strong>38ms</strong></span>
-              <span>🔒 Auth: <strong>Bearer API Key</strong></span>
+              <span style="display:inline-flex; align-items:center; gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0EEDC8" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg> API Response Time: <strong>38ms</strong></span>
+              <span style="display:inline-flex; align-items:center; gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0EEDC8" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Auth: <strong>Bearer API Key</strong></span>
             </div>
           </div>
         </div>

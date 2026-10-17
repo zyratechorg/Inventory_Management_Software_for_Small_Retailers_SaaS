@@ -14,12 +14,15 @@
       function safeSet(key, val) {
         try { localStorage.setItem(key, val); } catch(e) {}
       }
+      var SVG_MOON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      var SVG_SUN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+      var SVG_RTL = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>';
       window.applyTheme = function(theme) {
         document.documentElement.setAttribute('data-theme', theme);
         safeSet('stockflow_theme', theme);
         var btns = document.querySelectorAll('.js-theme-toggle');
         for(var i=0; i<btns.length; i++) {
-          btns[i].innerHTML = theme === 'dark' ? '☀️' : '🌙';
+          btns[i].innerHTML = theme === 'dark' ? SVG_SUN : SVG_MOON;
         }
       };
       window.toggleTheme = function() {
@@ -31,7 +34,7 @@
         safeSet('stockflow_rtl', dir);
         var btns = document.querySelectorAll('.js-rtl-toggle');
         for(var i=0; i<btns.length; i++) {
-          btns[i].innerHTML = '⇄';
+          btns[i].innerHTML = SVG_RTL;
         }
       };
       window.toggleRTL = function() {
@@ -102,9 +105,9 @@
       </nav>
 
       <div class="nav-actions">
-        <button class="control-btn js-theme-toggle" id="desktopThemeBtn" title="Toggle Theme" onclick="toggleTheme()">🌙</button>
-        <button class="control-btn js-rtl-toggle" id="desktopRTLBtn" title="Toggle RTL" onclick="toggleRTL()">⇄</button>
-        <a href="dashboard.html" class="control-btn" title="Dashboard" style="font-size:1.1rem;">📊</a>
+        <button class="control-btn js-theme-toggle" id="desktopThemeBtn" title="Toggle Theme" onclick="toggleTheme()" aria-label="Toggle Theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button>
+        <button class="control-btn js-rtl-toggle" id="desktopRTLBtn" title="Toggle RTL" onclick="toggleRTL()" aria-label="Toggle RTL Direction"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg></button>
+        <a href="dashboard.html" class="control-btn" title="Dashboard" aria-label="Open Dashboard"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg></a>
         <a href="login.html" class="btn btn-primary">Login →</a>
       </div>
 
@@ -147,9 +150,9 @@
       <div>
         <div class="mobile-controls">
           <div class="mobile-controls-row">
-            <button class="control-btn js-theme-toggle" style="flex:1;" title="Toggle Theme" onclick="toggleTheme()">🌙</button>
-            <button class="control-btn js-rtl-toggle" style="flex:1;" title="Toggle RTL" onclick="toggleRTL()">⇄</button>
-            <a href="dashboard.html" class="control-btn" style="flex:1; text-align:center; font-size:1.1rem;" title="Dashboard">📊</a>
+            <button class="control-btn js-theme-toggle" style="flex:1;" title="Toggle Theme" onclick="toggleTheme()" aria-label="Toggle Theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button>
+            <button class="control-btn js-rtl-toggle" style="flex:1;" title="Toggle RTL" onclick="toggleRTL()" aria-label="Toggle RTL Direction"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg></button>
+            <a href="dashboard.html" class="control-btn" style="flex:1; text-align:center;" title="Dashboard" aria-label="Open Dashboard"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg></a>
           </div>
           <a href="login.html" class="btn btn-primary" style="width: 100%;">Login →</a>
         </div>
@@ -313,43 +316,62 @@
   <section class="section" style="background: var(--bg-surface-elevated); border-block: 1px solid var(--border-color);">
     <div class="container">
       <div class="section-header text-center reveal">
-        <span class="eyebrow">TRANSFORMATION SLIDER</span>
+        <span class="eyebrow">OPERATIONAL TRANSFORMATION</span>
         <h2 class="section-title">THE BEFORE & AFTER OF RETAIL OPERATIONS.</h2>
-        <p class="section-desc">Drag the interactive slider to see how StockFlow replaces retail chaos with systematic control.</p>
+        <p class="section-desc">See how StockFlow replaces chaotic manual processes with systematic, automated control.</p>
       </div>
 
-      <div class="before-after-wrapper reveal reveal-scale" id="beforeAfterSlider">
-        <!-- Before side -->
-        <div class="slider-side slider-before">
-          <div class="slider-content slider-before-content">
-            <span style="font-size: 0.8125rem; font-weight: 700; color: #98A2B3; text-transform: uppercase;">BEFORE STOCKFLOW</span>
-            <h3 style="font-size: 1.75rem; color: #FFFFFF; margin-block: 8px 16px;">Manual Retail Chaos</h3>
-            <ul style="list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 0.9375rem; color: #98A2B3;">
-              <li style="display: flex; align-items: center; gap: 8px;"><span style="color:#FF4D4D; font-weight:800;">—</span> Disjointed spreadsheets & lost paper notes</li>
-              <li style="display: flex; align-items: center; gap: 8px;"><span style="color:#FF4D4D; font-weight:800;">—</span> Unexpected stockouts of top sellers</li>
-              <li style="display: flex; align-items: center; gap: 8px;"><span style="color:#FF4D4D; font-weight:800;">—</span> Manual count errors & missing inventory</li>
-              <li style="display: flex; align-items: center; gap: 8px;"><span style="color:#FF4D4D; font-weight:800;">—</span> Unorganized vendor orders & delayed stock</li>
-            </ul>
+      <div class="before-after-grid reveal reveal-scale">
+        <!-- Before side card -->
+        <div class="comparison-card comparison-before">
+          <div class="comparison-header">
+            <span class="comparison-badge comparison-badge-before">BEFORE STOCKFLOW</span>
+            <h3 class="comparison-title">Manual Retail Chaos</h3>
           </div>
+          <ul class="comparison-list">
+            <li>
+              <span class="comparison-bullet bullet-before">✕</span>
+              <span>Disjointed spreadsheets & lost paper notes</span>
+            </li>
+            <li>
+              <span class="comparison-bullet bullet-before">✕</span>
+              <span>Unexpected stockouts of top sellers</span>
+            </li>
+            <li>
+              <span class="comparison-bullet bullet-before">✕</span>
+              <span>Manual count errors & missing inventory</span>
+            </li>
+            <li>
+              <span class="comparison-bullet bullet-before">✕</span>
+              <span>Unorganized vendor orders & delayed stock</span>
+            </li>
+          </ul>
         </div>
 
-        <!-- After side -->
-        <div class="slider-side slider-after" id="sliderAfter">
-          <div class="slider-content slider-after-content">
-            <span style="font-size: 0.8125rem; font-weight: 700; color: var(--brand-teal); text-transform: uppercase;">AFTER STOCKFLOW</span>
-            <h3 style="font-size: 1.75rem; color: #FFFFFF; margin-block: 8px 16px;">Automated Inventory OS</h3>
-            <ul style="list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 0.9375rem; color: #F5F7FA;">
-              <li style="display: flex; align-items: center; gap: 8px;"><span style="color:#0EEDC8; font-weight:800;">+</span> Real-time multi-channel stock sync</li>
-              <li style="display: flex; align-items: center; gap: 8px;"><span style="color:#0EEDC8; font-weight:800;">+</span> Proactive low-stock reorder alerts</li>
-              <li style="display: flex; align-items: center; gap: 8px;"><span style="color:#0EEDC8; font-weight:800;">+</span> 1-Click Purchase Order generation</li>
-              <li style="display: flex; align-items: center; gap: 8px;"><span style="color:#0EEDC8; font-weight:800;">+</span> Location-wide inventory audit reporting</li>
-            </ul>
+        <!-- After side card -->
+        <div class="comparison-card comparison-after">
+          <div class="comparison-header">
+            <span class="comparison-badge comparison-badge-after">AFTER STOCKFLOW</span>
+            <h3 class="comparison-title">Automated Inventory OS</h3>
           </div>
-        </div>
-
-        <!-- Handle -->
-        <div class="slider-handle" id="sliderHandle">
-          <div class="slider-handle-button" style="font-size: 0.875rem; font-weight: 700;">SLIDE</div>
+          <ul class="comparison-list">
+            <li>
+              <span class="comparison-bullet bullet-after">✓</span>
+              <span>Real-time multi-channel stock sync</span>
+            </li>
+            <li>
+              <span class="comparison-bullet bullet-after">✓</span>
+              <span>Proactive low-stock reorder alerts</span>
+            </li>
+            <li>
+              <span class="comparison-bullet bullet-after">✓</span>
+              <span>1-Click Purchase Order generation</span>
+            </li>
+            <li>
+              <span class="comparison-bullet bullet-after">✓</span>
+              <span>Location-wide inventory audit reporting</span>
+            </li>
+          </ul>
         </div>
       </div>
     </div>
@@ -521,8 +543,9 @@
               </div>
             </div>
 
-            <div style="background: rgba(255,255,255,0.04); border-inline-start: 3px solid #0EEDC8; padding: 12px 16px; border-radius: 4px; font-size: 0.8125rem; color: #98A2B3;">
-              💡 <em>Based on retail industry averages of 12% deadstock capital friction and 16 hrs/mo spent on manual PO generation per store.</em>
+            <div style="background: rgba(255,255,255,0.04); border-inline-start: 3px solid #0EEDC8; padding: 12px 16px; border-radius: 4px; font-size: 0.8125rem; color: #98A2B3; display: flex; align-items: center; gap: 8px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0EEDC8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+              <em>Based on retail industry averages of 12% deadstock capital friction and 16 hrs/mo spent on manual PO generation per store.</em>
             </div>
           </div>
 
@@ -570,47 +593,23 @@
       </div>
 
       <!-- Interactive Store Selector Tabs -->
-      <div class="reveal reveal-scale" style="max-width: 980px; margin: 0 auto;">
-        <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px;" id="matrixTabGroup">
-          <button class="matrix-tab-btn active" data-store="store1" style="
-            background: rgba(14,237,200,0.15);
-            border: 1px solid #0EEDC8;
-            color: #0EEDC8;
-            padding: 10px 20px;
-            border-radius: 30px;
-            font-size: 0.875rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.25s ease;
-          ">📍 Main Street Outlet <span style="font-size: 0.75rem; opacity: 0.8; margin-inline-start: 6px; background: rgba(14,237,200,0.25); padding: 2px 8px; border-radius: 10px;">98.4% Optimal</span></button>
+      <div class="reveal reveal-scale matrix-command-wrapper" style="max-width: 980px; margin: 0 auto;">
+        <div class="matrix-tab-group" id="matrixTabGroup" style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px;">
+          <button class="matrix-tab-btn active" data-store="store1">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-inline-end: 6px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> Main Street Outlet <span class="matrix-badge matrix-badge-optimal" style="font-size: 0.75rem; margin-inline-start: 6px; padding: 2px 8px; border-radius: 10px;">98.4% Optimal</span>
+          </button>
 
-          <button class="matrix-tab-btn" data-store="store2" style="
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.15);
-            color: rgba(255,255,255,0.8);
-            padding: 10px 20px;
-            border-radius: 30px;
-            font-size: 0.875rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.25s ease;
-          ">📍 Downtown Flagship <span style="font-size: 0.75rem; color: #FFB020; margin-inline-start: 6px; background: rgba(255,176,32,0.2); padding: 2px 8px; border-radius: 10px;">3 Low Stock</span></button>
+          <button class="matrix-tab-btn" data-store="store2">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-inline-end: 6px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> Downtown Flagship <span class="matrix-badge matrix-badge-warn" style="font-size: 0.75rem; color: #FFB020; margin-inline-start: 6px; background: rgba(255,176,32,0.2); padding: 2px 8px; border-radius: 10px;">3 Low Stock</span>
+          </button>
 
-          <button class="matrix-tab-btn" data-store="store3" style="
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.15);
-            color: rgba(255,255,255,0.8);
-            padding: 10px 20px;
-            border-radius: 30px;
-            font-size: 0.875rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.25s ease;
-          ">📍 Central Warehouse <span style="font-size: 0.75rem; color: #60A5FA; margin-inline-start: 6px; background: rgba(96,165,250,0.2); padding: 2px 8px; border-radius: 10px;">Receive PO-2049</span></button>
+          <button class="matrix-tab-btn" data-store="store3">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-inline-end: 6px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> Central Warehouse <span class="matrix-badge matrix-badge-info" style="font-size: 0.75rem; color: #60A5FA; margin-inline-start: 6px; background: rgba(96,165,250,0.2); padding: 2px 8px; border-radius: 10px;">Receive PO-2049</span>
+          </button>
         </div>
 
         <!-- Dynamic Store SKU Table Frame -->
-        <div style="
+        <div class="matrix-table-frame" style="
           background: rgba(10, 16, 30, 0.9);
           border: 1px solid rgba(255, 255, 255, 0.14);
           border-radius: var(--radius-lg);
@@ -620,7 +619,7 @@
         ">
           <table style="width: 100%; border-collapse: collapse; text-align: start; min-width: 600px;">
             <thead>
-              <tr style="border-bottom: 1px solid rgba(255,255,255,0.12); color: #98A2B3; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em;">
+              <tr class="matrix-table-header" style="border-bottom: 1px solid rgba(255,255,255,0.12); color: #98A2B3; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em;">
                 <th style="padding: 12px 16px; text-align: start;">SKU Details</th>
                 <th style="padding: 12px 16px; text-align: center;">On-Shelf Qty</th>
                 <th style="padding: 12px 16px; text-align: center;">Min Reorder Point</th>
@@ -634,9 +633,9 @@
         </div>
 
         <!-- Bottom Action Strip -->
-        <div class="btn-group" style="margin-top: 32px; justify-content: center;">
+        <div class="btn-group matrix-cta-group" style="margin-top: 32px; justify-content: center;">
           <a href="pricing.html" class="btn btn-primary">START YOUR FREE TRIAL TODAY →</a>
-          <a href="features.html" class="btn btn-navy-secondary" style="border-color: rgba(255,255,255,0.25);">EXPLORE ALL FEATURES →</a>
+          <a href="features.html" class="btn btn-navy-secondary matrix-secondary-cta">EXPLORE ALL FEATURES →</a>
         </div>
 
       </div>
@@ -788,13 +787,13 @@
         if (!tbody) return;
         const items = storeData[storeKey] || [];
         tbody.innerHTML = items.map(item => `
-          <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
+          <tr class="matrix-row" style="border-bottom: 1px solid var(--border-color);">
             <td style="padding: 14px 16px;">
-              <div style="font-weight: 700; color: #FFFFFF;">${item.name}</div>
-              <div style="font-size: 0.75rem; color: #98A2B3;">SKU: ${item.sku}</div>
+              <div class="matrix-item-name" style="font-weight: 700;">${item.name}</div>
+              <div class="matrix-item-sku" style="font-size: 0.75rem; color: var(--text-secondary);">SKU: ${item.sku}</div>
             </td>
-            <td style="padding: 14px 16px; text-align: center; font-weight: 700; color: #0EEDC8;">${item.shelf}</td>
-            <td style="padding: 14px 16px; text-align: center; color: #98A2B3;">${item.min}</td>
+            <td class="matrix-shelf-qty" style="padding: 14px 16px; text-align: center; font-weight: 700;">${item.shelf}</td>
+            <td class="matrix-min-reorder" style="padding: 14px 16px; text-align: center; color: var(--text-secondary);">${item.min}</td>
             <td style="padding: 14px 16px; text-align: end;">
               <span style="background: ${item.badgeBg}; border: 1px solid ${item.border}; color: ${item.badgeColor}; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700;">${item.status}</span>
             </td>
@@ -805,14 +804,8 @@
       const tabBtns = document.querySelectorAll('.matrix-tab-btn');
       tabBtns.forEach(btn => {
         btn.addEventListener('click', () => {
-          tabBtns.forEach(b => {
-            b.style.background = 'rgba(255,255,255,0.05)';
-            b.style.borderColor = 'rgba(255,255,255,0.15)';
-            b.style.color = 'rgba(255,255,255,0.8)';
-          });
-          btn.style.background = 'rgba(14,237,200,0.15)';
-          btn.style.borderColor = '#0EEDC8';
-          btn.style.color = '#0EEDC8';
+          tabBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
           renderMatrixTable(btn.getAttribute('data-store'));
         });
       });

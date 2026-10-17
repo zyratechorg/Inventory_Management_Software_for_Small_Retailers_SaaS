@@ -14,12 +14,15 @@
       function safeSet(key, val) {
         try { localStorage.setItem(key, val); } catch(e) {}
       }
+      var SVG_MOON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      var SVG_SUN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+      var SVG_RTL = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>';
       window.applyTheme = function(theme) {
         document.documentElement.setAttribute('data-theme', theme);
         safeSet('stockflow_theme', theme);
         var btns = document.querySelectorAll('.js-theme-toggle');
         for(var i=0; i<btns.length; i++) {
-          btns[i].innerHTML = theme === 'dark' ? '☀️' : '🌙';
+          btns[i].innerHTML = theme === 'dark' ? SVG_SUN : SVG_MOON;
         }
       };
       window.toggleTheme = function() {
@@ -31,7 +34,7 @@
         safeSet('stockflow_rtl', dir);
         var btns = document.querySelectorAll('.js-rtl-toggle');
         for(var i=0; i<btns.length; i++) {
-          btns[i].innerHTML = '⇄';
+          btns[i].innerHTML = SVG_RTL;
         }
       };
       window.toggleRTL = function() {
@@ -101,9 +104,9 @@
       </nav>
 
       <div class="nav-actions">
-        <button class="control-btn js-theme-toggle" id="desktopThemeBtn" title="Toggle Theme" onclick="toggleTheme()">🌙</button>
-        <button class="control-btn js-rtl-toggle" id="desktopRTLBtn" title="Toggle RTL" onclick="toggleRTL()">⇄</button>
-        <a href="dashboard.html" class="control-btn" title="Dashboard" style="font-size:1.1rem;">📊</a>
+        <button class="control-btn js-theme-toggle" id="desktopThemeBtn" title="Toggle Theme" onclick="toggleTheme()" aria-label="Toggle Theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button>
+        <button class="control-btn js-rtl-toggle" id="desktopRTLBtn" title="Toggle RTL" onclick="toggleRTL()" aria-label="Toggle RTL Direction"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg></button>
+        <a href="dashboard.html" class="control-btn" title="Dashboard" aria-label="Open Dashboard"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg></a>
         <a href="login.html" class="btn btn-primary">Login →</a>
       </div>
 
@@ -146,9 +149,9 @@
       <div>
         <div class="mobile-controls">
           <div class="mobile-controls-row">
-            <button class="control-btn js-theme-toggle" style="flex:1;" title="Toggle Theme" onclick="toggleTheme()">🌙</button>
-            <button class="control-btn js-rtl-toggle" style="flex:1;" title="Toggle RTL" onclick="toggleRTL()">⇄</button>
-            <a href="dashboard.html" class="control-btn" style="flex:1; text-align:center; font-size:1.1rem;" title="Dashboard">📊</a>
+            <button class="control-btn js-theme-toggle" style="flex:1;" title="Toggle Theme" onclick="toggleTheme()" aria-label="Toggle Theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button>
+            <button class="control-btn js-rtl-toggle" style="flex:1;" title="Toggle RTL" onclick="toggleRTL()" aria-label="Toggle RTL Direction"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg></button>
+            <a href="dashboard.html" class="control-btn" style="flex:1; text-align:center;" title="Dashboard" aria-label="Open Dashboard"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg></a>
           </div>
           <a href="login.html" class="btn btn-primary" style="width: 100%;">Login →</a>
         </div>
@@ -159,14 +162,11 @@
   <!-- ==========================================================================
        SECTION 01 — COMPACT INNER HERO WITH BG IMAGE
        ========================================================================== -->
-  <section class="section" style="
+  <section class="section inner-hero" style="
     background-image: url('assets/img/hero-bg.jpg');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    position: relative;
-    padding-block: 64px 48px;
-    overflow: hidden;
   ">
     <div style="
       position: absolute; inset: 0; z-index: 0;
@@ -319,13 +319,13 @@
       <!-- Office Location Selector Buttons -->
       <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 32px;">
         <button class="map-location-btn active" data-location="sf">
-          <span style="font-size:1.1rem;">🇺🇸</span> San Francisco HQ
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-inline-end: 6px;"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg> San Francisco HQ
         </button>
         <button class="map-location-btn" data-location="ny">
-          <span style="font-size:1.1rem;">🗽</span> New York Regional Hub
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-inline-end: 6px;"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg> New York Regional Hub
         </button>
         <button class="map-location-btn" data-location="london">
-          <span style="font-size:1.1rem;">🇬🇧</span> London European Hub
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-inline-end: 6px;"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg> London European Hub
         </button>
       </div>
 
@@ -354,9 +354,9 @@
           <p id="mapLocationAddress" style="font-size: 0.875rem; color: #98A2B3; line-height: 1.5; margin-bottom: 14px;">
             100 Retail Plaza, Suite 400<br>San Francisco, CA 94105, United States
           </p>
-          <div style="display: flex; flex-direction: column; gap: 6px; font-size: 0.8125rem; color: rgba(255,255,255,0.85); margin-bottom: 16px;">
-            <div>📞 <strong style="color:#FFF;">Phone:</strong> <span id="mapLocationPhone">+1 (800) 555-STOCK</span></div>
-            <div>🕒 <strong style="color:#FFF;">Hours:</strong> <span id="mapLocationHours">Mon - Fri: 8:00 AM - 6:00 PM PST</span></div>
+          <div style="display: flex; flex-direction: column; gap: 8px; font-size: 0.8125rem; color: rgba(255,255,255,0.85); margin-bottom: 16px;">
+            <div style="display: flex; align-items: center; gap: 8px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0EEDC8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg> <strong style="color:#FFF;">Phone:</strong> <span id="mapLocationPhone">+1 (800) 555-STOCK</span></div>
+            <div style="display: flex; align-items: center; gap: 8px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0EEDC8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> <strong style="color:#FFF;">Hours:</strong> <span id="mapLocationHours">Mon - Fri: 8:00 AM - 6:00 PM PST</span></div>
           </div>
           <a id="mapDirLink" href="https://maps.google.com/?q=Market+St,+San+Francisco,+CA" target="_blank" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 10px; font-size: 0.8125rem;">
             GET DIRECTIONS →

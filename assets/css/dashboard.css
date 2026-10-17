@@ -350,16 +350,18 @@ button {
 
 .topbar-search-input {
   width: 100%;
-  padding: 8px 14px 8px 36px;
+  height: 38px;
+  padding: 0 14px 0 36px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--dash-border);
   background: var(--dash-bg);
   font-size: 0.84375rem;
   color: var(--dash-text-primary);
+  box-sizing: border-box;
 }
 
 [dir="rtl"] .topbar-search-input {
-  padding: 8px 36px 8px 14px;
+  padding: 0 36px 0 14px;
 }
 
 .topbar-search-icon {
@@ -404,17 +406,23 @@ button {
 }
 
 .topbar-icon-btn {
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
+  min-height: 38px;
+  max-height: 38px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--dash-border);
   background: var(--dash-surface);
   color: var(--dash-text-secondary);
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   position: relative;
   transition: var(--transition);
+  box-sizing: border-box;
+  flex-shrink: 0;
+  font-size: 1rem;
+  line-height: 1;
 }
 
 .topbar-icon-btn:hover {
@@ -439,11 +447,15 @@ button {
   gap: 10px;
   padding-inline-start: 12px;
   border-inline-start: 1px solid var(--dash-border);
+  height: 38px;
+  min-height: 38px;
 }
 
 .user-avatar {
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  min-height: 38px;
   border-radius: 50%;
   background: var(--dash-teal);
   color: #FFFFFF;
@@ -452,6 +464,7 @@ button {
   align-items: center;
   justify-content: center;
   font-size: 0.875rem;
+  flex-shrink: 0;
 }
 
 .user-info {
@@ -1042,23 +1055,58 @@ button {
   border-radius: var(--radius-sm);
   margin-bottom: 12px;
   overflow: hidden;
+  background: var(--dash-surface);
+  transition: border-color var(--transition);
 }
 
 .accordion-header {
   width: 100%;
-  padding: 16px;
+  padding: 16px 20px;
   background: var(--dash-surface);
+  color: var(--dash-text-primary);
   text-align: start;
   font-family: var(--font-heading);
   font-weight: 700;
+  font-size: 0.9375rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.accordion-header:hover {
+  color: var(--dash-teal);
+  background: rgba(25, 181, 165, 0.05);
+}
+
+.accordion-header span:last-child {
+  color: var(--dash-text-muted);
+  font-size: 0.75rem;
+  transition: transform 0.25s ease, color 0.25s ease;
+  flex-shrink: 0;
+}
+
+.accordion-item.active {
+  border-color: rgba(25, 181, 165, 0.4);
+}
+
+.accordion-item.active .accordion-header {
+  color: var(--dash-teal);
+}
+
+.accordion-item.active .accordion-header span:last-child {
+  transform: rotate(180deg);
+  color: var(--dash-teal);
 }
 
 .accordion-content {
-  padding: 16px;
+  padding: 16px 20px;
   background: var(--dash-bg);
+  color: var(--dash-text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.6;
   display: none;
   border-top: 1px solid var(--dash-border);
 }
@@ -1066,6 +1114,37 @@ button {
 .accordion-item.active .accordion-content {
   display: block;
 }
+
+/* Explicit Dark Mode Overrides for High Contrast */
+[data-theme="dark"] .accordion-item {
+  border-color: #2D3748;
+  background: #101828;
+}
+
+[data-theme="dark"] .accordion-header {
+  background: #101828;
+  color: #F8FAFC; /* High contrast bright white for dark theme questions */
+}
+
+[data-theme="dark"] .accordion-header:hover {
+  background: rgba(25, 181, 165, 0.1);
+  color: #0EEDC8;
+}
+
+[data-theme="dark"] .accordion-item.active .accordion-header {
+  color: #0EEDC8;
+}
+
+[data-theme="dark"] .accordion-item.active {
+  border-color: rgba(14, 237, 200, 0.4);
+}
+
+[data-theme="dark"] .accordion-content {
+  background: #0B0F19;
+  color: #CBD5E1; /* Clean readable light slate answer text */
+  border-top-color: #2D3748;
+}
+
 
 /* Modal Panels */
 .modal-overlay {

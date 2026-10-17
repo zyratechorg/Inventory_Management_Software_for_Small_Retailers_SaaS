@@ -14,12 +14,15 @@
       function safeSet(key, val) {
         try { localStorage.setItem(key, val); } catch(e) {}
       }
+      var SVG_MOON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      var SVG_SUN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+      var SVG_RTL = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>';
       window.applyTheme = function(theme) {
         document.documentElement.setAttribute('data-theme', theme);
         safeSet('stockflow_theme', theme);
         var btns = document.querySelectorAll('.js-theme-toggle');
         for(var i=0; i<btns.length; i++) {
-          btns[i].innerHTML = theme === 'dark' ? '☀️' : '🌙';
+          btns[i].innerHTML = theme === 'dark' ? SVG_SUN : SVG_MOON;
         }
       };
       window.toggleTheme = function() {
@@ -31,7 +34,7 @@
         safeSet('stockflow_rtl', dir);
         var btns = document.querySelectorAll('.js-rtl-toggle');
         for(var i=0; i<btns.length; i++) {
-          btns[i].innerHTML = '⇄';
+          btns[i].innerHTML = SVG_RTL;
         }
       };
       window.toggleRTL = function() {
@@ -105,9 +108,9 @@
 
       <!-- Desktop Controls & CTA -->
       <div class="nav-actions">
-        <button class="control-btn js-theme-toggle" id="desktopThemeBtn" title="Toggle Theme" onclick="toggleTheme()">🌙</button>
-        <button class="control-btn js-rtl-toggle" id="desktopRTLBtn" title="Toggle RTL" onclick="toggleRTL()">⇄</button>
-        <a href="dashboard.html" class="control-btn" title="Dashboard" style="font-size:1.1rem;">📊</a>
+        <button class="control-btn js-theme-toggle" id="desktopThemeBtn" title="Toggle Theme" onclick="toggleTheme()" aria-label="Toggle Theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button>
+        <button class="control-btn js-rtl-toggle" id="desktopRTLBtn" title="Toggle RTL" onclick="toggleRTL()" aria-label="Toggle RTL Direction"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg></button>
+        <a href="dashboard.html" class="control-btn" title="Dashboard" aria-label="Open Dashboard"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg></a>
         <a href="login.html" class="btn btn-primary">Login →</a>
       </div>
 
@@ -157,9 +160,9 @@
       <div>
         <div class="mobile-controls">
           <div class="mobile-controls-row">
-            <button class="control-btn js-theme-toggle" style="flex:1;" title="Toggle Theme" onclick="toggleTheme()">🌙</button>
-            <button class="control-btn js-rtl-toggle" style="flex:1;" title="Toggle RTL" onclick="toggleRTL()">⇄</button>
-            <a href="dashboard.html" class="control-btn" style="flex:1; text-align:center; font-size:1.1rem;" title="Dashboard">📊</a>
+            <button class="control-btn js-theme-toggle" style="flex:1;" title="Toggle Theme" onclick="toggleTheme()" aria-label="Toggle Theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button>
+            <button class="control-btn js-rtl-toggle" style="flex:1;" title="Toggle RTL" onclick="toggleRTL()" aria-label="Toggle RTL Direction"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg></button>
+            <a href="dashboard.html" class="control-btn" style="flex:1; text-align:center;" title="Dashboard" aria-label="Open Dashboard"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg></a>
           </div>
           <a href="login.html" class="btn btn-primary" style="width: 100%;">Login →</a>
         </div>
@@ -443,8 +446,7 @@
           detailBox.classList.remove('workflow-pulse');
           void detailBox.offsetWidth;
           detailBox.classList.add('workflow-pulse');
-        }
-      };
+        };
     })();
   </script>
 
@@ -692,15 +694,18 @@
         box-shadow: 0 20px 50px rgba(0,0,0,0.45);
       ">
         <!-- Interactive Action Bar -->
-        <div class="sim-action-btn-group">
+        <div class="sim-action-btn-group" style="margin-bottom: 24px;">
           <button id="simPosBtn" class="btn btn-primary sim-btn">
-            🛍️ Simulate In-Store POS Sale (-1 Unit)
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-inline-end: 8px;"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+            Simulate In-Store POS Sale (-1 Unit)
           </button>
           <button id="simWebBtn" class="btn btn-navy-secondary sim-btn">
-            🌐 Simulate Web Checkout (-3 Units)
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-inline-end: 8px;"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+            Simulate Web Checkout (-3 Units)
           </button>
           <button id="simResetBtn" class="btn btn-navy-secondary sim-btn">
-            🔄 Restock Item
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-inline-end: 8px;"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+            Restock Item
           </button>
         </div>
 
@@ -727,7 +732,10 @@
                 border-radius: 20px;
                 font-size: 0.8125rem;
                 font-weight: 700;
-              ">🟢 Stock Level Optimal</span>
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+              "><span class="status-dot status-optimal"></span> Stock Level Optimal</span>
             </div>
           </div>
 
@@ -897,34 +905,34 @@
           statusBadge.style.background = 'rgba(255,107,107,0.2)';
           statusBadge.style.borderColor = 'rgba(255,107,107,0.5)';
           statusBadge.style.color = '#FF6B6B';
-          statusBadge.textContent = '🔴 CRITICAL STOCK (PO Drafted #PO-9041)';
+          statusBadge.innerHTML = '<span class="status-dot status-critical"></span> CRITICAL STOCK (PO Drafted #PO-9041)';
         } else if (currentQty <= reorderPoint) {
           progressBar.style.background = '#FFB020';
           statusBadge.style.background = 'rgba(255,176,32,0.2)';
           statusBadge.style.borderColor = 'rgba(255,176,32,0.5)';
           statusBadge.style.color = '#FFB020';
-          statusBadge.textContent = '🟡 Low Stock Alert Triggered';
+          statusBadge.innerHTML = '<span class="status-dot status-warning"></span> Low Stock Alert Triggered';
         } else {
           progressBar.style.background = 'linear-gradient(90deg, #0EEDC8 0%, #25B5A5 100%)';
           statusBadge.style.background = 'rgba(14,237,200,0.15)';
           statusBadge.style.borderColor = 'rgba(14,237,200,0.4)';
           statusBadge.style.color = '#0EEDC8';
-          statusBadge.textContent = '🟢 Stock Level Optimal';
+          statusBadge.innerHTML = '<span class="status-dot status-optimal"></span> Stock Level Optimal';
         }
       }
 
       if (posBtn) {
         posBtn.addEventListener('click', () => {
           if (currentQty <= 0) {
-            logMessage('⚠️ Stockout! Cannot fulfill sale from shelf.', '#FF6B6B');
+            logMessage('[ALERT] Stockout! Cannot fulfill sale from shelf.', '#FF6B6B');
             return;
           }
           currentQty -= 1;
           logMessage(`POS Terminal #1 processed sale (-1). Remaining balance: ${currentQty} units.`, '#0EEDC8');
           if (currentQty === reorderPoint) {
-            logMessage(`⚡ Stock fell to reorder point (${reorderPoint}). Auto reorder notification issued.`, '#FFB020');
+            logMessage(`[NOTICE] Stock fell to reorder point (${reorderPoint}). Auto reorder notification issued.`, '#FFB020');
           } else if (currentQty <= 2) {
-            logMessage(`🚀 Purchase Order PO-9041 automatically generated and dispatched to supplier!`, '#FF6B6B');
+            logMessage(`[AUTO-PO] Purchase Order PO-9041 automatically generated and dispatched to supplier!`, '#FF6B6B');
           }
           updateSyncUI();
         });
@@ -933,14 +941,14 @@
       if (webBtn) {
         webBtn.addEventListener('click', () => {
           if (currentQty <= 0) {
-            logMessage('⚠️ Stockout! Web cart purchase failed.', '#FF6B6B');
+            logMessage('[ALERT] Stockout! Web cart purchase failed.', '#FF6B6B');
             return;
           }
           const deduct = Math.min(currentQty, 3);
           currentQty -= deduct;
           logMessage(`Shopify Store Order #10842 completed (-${deduct}). Remaining balance: ${currentQty} units.`, '#60A5FA');
           if (currentQty <= 2) {
-            logMessage(`🚀 Purchase Order PO-9041 automatically generated and dispatched to supplier!`, '#FF6B6B');
+            logMessage(`[AUTO-PO] Purchase Order PO-9041 automatically generated and dispatched to supplier!`, '#FF6B6B');
           }
           updateSyncUI();
         });
@@ -949,7 +957,7 @@
       if (resetBtn) {
         resetBtn.addEventListener('click', () => {
           currentQty = 12;
-          logMessage('🔄 Supplier shipment received. Restocked to 12 units.', '#0EEDC8');
+          logMessage('[RESTOCK] Supplier shipment received. Restocked to 12 units.', '#0EEDC8');
           updateSyncUI();
         });
       }
